@@ -46,6 +46,15 @@ def add_student(new:Student):
     students.append(new)
     return new
 
+@app.get("/statistics")
+def get_statistics():
+    n =  len(students)
+    avg = sum(students,key = lambda k: k["age"]) /n
+    return {"number students": n, "average age":avg}
+
+
+
+
 ###4
 #1
 # 400 אומר שיש שגיאה בצד של הלקוח שהבקשה לא יכול הלהתקיים 422 זה בקשה של הלקוח שהיא תקינה אבל השרת מצפהלקלב משהו אחר אז הוא מןציא שגיאה
